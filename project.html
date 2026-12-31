@@ -194,16 +194,16 @@ else{
       <span class="badge">${[e.result,e.level,e.year].filter(Boolean).map(esc).join(' · ')}</span><h3>${esc(e.name)}</h3><p>${esc(e.competition||e.theme||'')}</p></a>`).join('')}</div>`;
     if(SHOW_EMPTY)h+=todo(room?'more bedrooms – copy a room block in content.js, give it a new slug and make its folders':'more competitions – copy the entry block in content.js and give it a new slug');}
   if(E){const base=E.dir?E.dir+'/':`images/${p.slug}-${E.slug}-`,ph=E.photos||[],es=p.entries.filter(x=>!x.soon),k=es.indexOf(E),nE=es[(k+1)%es.length];
-    const facts=(room?(E.facts||[]).filter(f=>f[1]||SHOW_EMPTY):[['Result',E.result],['Competition',E.competition],['Level',E.level],['Year',E.year],['Site',E.place]].filter(f=>f[1]));
+    const facts=(room?(E.facts||[]).filter(f=>f[1]||SHOW_EMPTY):[['Result',E.result],['Competition',E.competition],['Level',E.level],['Year',E.year],['Site',E.place],['Team',E.team]].filter(f=>f[1]));
     /* renders first: with a video on top the cover photo leads the gallery */
     const pics=ph.map((cap,n)=>({cap,n:n+1})).filter(x=>vid||x.n>1);
     h=`${facts.length?`<dl class="facts row">${facts.map(([a,b])=>`<div><dt>${a}</dt><dd>${b?esc(b):'<span class="muted">to add</span>'}</dd></div>`).join('')}</dl>`:''}
       ${room?`<div class="story two">${E.theme?`<div><small>The theme</small><p>${esc(E.theme)}</p></div>`:todo('the theme')}${E.text?`<div><small>The room</small><p>${esc(E.text)}</p></div>`:todo('a few lines about the room')}</div>`:''}
       <div class="story two" ${room?'hidden':''}>${E.brief?`<div><small>The brief</small><p>${esc(E.brief)}</p></div>`:todo('the brief')}${E.idea?`<div><small>Our idea</small><p>${esc(E.idea)}</p></div>`:todo('your idea')}</div>
-      ${pics.length?`<div class="gallery entry-gal">${pics.slice(0,3).map((x,j)=>photo(base+x.n+'.jpg',x.cap,j===0?'wide':'',x.n+2)).join('')}</div>`:''}
+      ${pics.length?`<div class="gallery entry-gal">${pics.slice(0,E.renders||3).map((x,j)=>photo(base+x.n+'.jpg',x.cap,j===0?'wide':'',x.n+2)).join('')}</div>`:''}
       ${E.scenarios?scenariosHTML(E.scenarios):''}
       ${E.massing?massingHTML(E.massing):''}
-      ${pics.length>3?`<div><span class="sub">${room?'More photos':'Drawings'}</span><div class="gallery entry-gal" style="margin-top:16px">${pics.slice(3).map((x,j)=>{const lg=E.legends&&E.legends[x.n];const f=photo(base+x.n+'.jpg',x.cap,lg?'plan':'',x.n+2);return lg?f.replace('</figure>',legendHTML(lg)+'</figure>'):f}).join('')}</div></div>`:''}
+      ${pics.length>(E.renders||3)?`<div><span class="sub">${room?'More photos':'Drawings'}</span><div class="gallery entry-gal" style="margin-top:16px">${pics.slice(E.renders||3).map((x,j)=>{const lg=E.legends&&E.legends[x.n];const f=photo(base+x.n+'.jpg',x.cap,lg?'plan':'',x.n+2);return lg?f.replace('</figure>',legendHTML(lg)+'</figure>'):f}).join('')}</div></div>`:''}
       ${E.details?detailsHTML(E.details,base):''}
       <div class="next">${es.length>1?`<a class="nx" href="project.html?p=${p.slug}&e=${nE.slug}"><small>${room?'Next bedroom':'Next competition'}</small><b>${esc(nE.name)} →</b></a>`:`<a class="nx" href="project.html?p=${p.slug}"><small>Back to</small><b>${room?'All bedrooms':'All competitions'} →</b></a>`}<a class="btn" href="index.html#contact">Book a free consultation</a></div>`;}
 
